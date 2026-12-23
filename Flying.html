@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Полёт тела в среде с сопротивлением</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEp0lEQVR4AbSWO48cRRSFT/fszDJmYRcLv7T4FyFiREZEgpAILCSLhxZYtPwGAvgLJiBABGQkBCARICGBBUgmWs8+PI/urqrLOdVTTfd4HsvaHvnsra7HPV/dqp5xjkt+PvkDdvgn7LO/qL9hl0yDCwO8/wvso19hB7/BPv4dlmVzSzayLMPRg8yO/kGj+ejGsBHgvR9hd3+uDbVN4x+zDGY51QfsOWpnris0HCDjvj4XzANwNtZ+VgK8+z327vxQJ7AABMo8YIHmvsc4BMIeMrtGu1voYZ96BbndAuwqTGBEOSLEwX3sYcVnKcDb39I4w8jIb4H5JJoHmgfPnYcBEHZovouevYxBdgPb+T51G4P8NrayfYJcB2wHqtSgj9Eh78oyhscA3vqa5pwZaBpk2pYDgnbvt2F+iJwQPeyin12l+TUMezcwzG8S6CarcR1ZYCXCFViobT69D26JyVv/6pF5x5tfYU9TbNFUxpLPEFxO8Qj8FhP3aTJAbtvYwhB9PI9+9gL1Ip93kdkuiXd4fJqbKTUWj6MDgG2MtGsvM0qxrcA+jUc5I4jBuzCXQf1GSIQtGuuYVClpwDECsKpwGKH1aQDe+AKmBNGERr5iDontpo9tXwX4ysG5ElU1Q1VOURQTaoyZYqm+glAOgXDGOxPisWUIrKzu1Id8nRNDA6DBZrc07rT1TIUq7biEi+Y0Ls9pfIrJ7IQaYco4K85RlmNCJhCt44a4AfkIogPw2hHvFA18CUSpLelZsaNA84qacfdjFOUZAUY0P8ZkSs2OCTFiRc7iuEC9UzUIwArEajLe/QnxQsYKiIoVZVIgRhlTrmPMMVUgyhO0gKvGNDmj2Qn1kCDHmM0eEmrECpyi4rhnpTwT6a4k8xRVhQigRjQuaCLjuVSN2K/nBoblLI3mvAdM7ljqisdQFqcoixMa16qqc87hMVQFfOUhU90rSW1Jvg2AzsUVBGhLxpRAkiKQqiCI0sOVFVw1pViN6hEE48pHcOUETuYsv9d8iXcg3i1thu0I8OphfRZ6EAQ3hVUgMm9AlFAQeisiiIMrdTmpCOXg2e85pwYAtPsomgvkne9gTQUEkCQjgUiC4Ub+g2JFNK5+RRk4mrgywEcZfITiMyEdFU0rAnBtbCtK7FsKIBBdTAFIbgYorgcBKyBZHZm8BgRUtdhmX2wrUryb/CGT2xqJOJoTogFRu31XUpu7klGU+trPrXaE0DPz5N98wN/MNQAaMr6xbZAEFKOMqE51+LwIEU3b/Wx/+TqylUcg40V1QKbzY+EuBKI7kaLai2oANZ/mmqv8/wtAC5J0R2TCNxCNlHwBTEZSPD4ZS/N5ynVpAC2WYlX4WmmHAuFvURdIZkmCm6sYazXqS3iRe1BPX/9XMPqG0/lr1wKqJgB/MMHvJaQo83t36rv3xBVYhxSB+H8AQemLRxdZUV94aV0D8LSqkBKvi22vBkAL+g4vKT5LLXp0AO4d4ATP+LPo0QGQd7s8en6aWpb7MQAZauJiqdR/WSmXci5bvxRAE1WqVYs0flEph3Ktmr8SIC1QAik9XzRqjbRp/kaAlEDJ2kr9KbbH1E79m+K/AAAA//8KvoQnAAAABklEQVQDAOHjS7Xbg/IHAAAAAElFTkSuQmCC">
+<meta name="description" content="Launch a sphere, cone, or cylinder and see how drag changes its trajectory and energy. Explore a 2012 student physics project rebuilt for the web.">
+<meta property="og:url" content="https://mrfeod.github.io/flying-remaster/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Projectile Motion with Drag | Virtual Physics Lab">
+<meta property="og:description" content="Launch a sphere, cone, or cylinder and see how drag changes its trajectory and energy. Explore a 2012 student physics project rebuilt for the web.">
+<meta property="og:image" content="https://mrfeod.github.io/flying-remaster/social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A green sphere, a blue cone, and a red cylinder follow three different paths across a coordinate grid.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Projectile Motion with Drag | Virtual Physics Lab">
+<meta name="twitter:description" content="Launch a sphere, cone, or cylinder and see how drag changes its trajectory and energy. Explore a 2012 student physics project rebuilt for the web.">
+<meta name="twitter:image" content="https://mrfeod.github.io/flying-remaster/social.png">
+<meta name="twitter:image:alt" content="A green sphere, a blue cone, and a red cylinder follow three different paths across a coordinate grid.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eee;color:#151515;font:14px system-ui,sans-serif;--line:#aaa;--ink:#222;accent-color:var(--ink)}
+header,nav,footer,.actions,button,#langs,label{display:flex;align-items:center}
+button,select,input{font:inherit;color:inherit;cursor:pointer;border-radius:0}
+button,select,input[type=number]{background:white;border:1px solid #888;height:36px;padding:0 12px}
+button{font-weight:600;justify-content:center;gap:8px}
+button:enabled:hover{background:#ddd;border-color:#222}
+button.active,#start{color:white;background:var(--ink);border-color:var(--ink)}
+button.active:hover,#start:hover{background:#444}
+button:disabled{color:#666;background:#e4e4e4;border-color:#bbb;cursor:default}
+:focus-visible{outline:2px solid #111;outline-offset:2px}
+#langs button{height:30px;font-size:12px;padding:0 10px}
+#langs button+button{border-left:none}
+#state{color:#333;font-weight:550}
+#state:before{content:"";display:inline-block;width:7px;height:7px;background:#333;margin-right:8px}
+#drawing{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+footer{padding:20px 0;border-top:1px solid var(--line);background:#f5f5f5}
+footer div{flex:1;text-align:center;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+footer div+div{border-left:1px solid var(--line)}
+small{display:block;font-size:13px;color:#444;margin-bottom:5px;font-weight:500}
+select{width:100%;height:40px;font-weight:550}
+label{justify-content:space-between;font-weight:500}
+input[type=number]{cursor:text;width:84px;height:30px;text-align:right;padding:0 6px;font-variant-numeric:tabular-nums}
+input[type=range]{appearance:none;margin:10px 0;width:100%;height:4px;background:linear-gradient(to right,#222 var(--p),#bbb var(--p))}
+input::-webkit-slider-thumb{appearance:none;width:10px;height:16px;border-radius:0;background:#222}
+input::-moz-range-thumb{width:10px;height:16px;border:0;border-radius:0;background:#222}
+.actions{gap:8px;border-top:1px solid var(--line)}
+.actions button{height:42px;flex:1}
+[hidden]{display:none!important}
+main{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 298px}
+#workspace{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+#panes{display:flex;position:relative;gap:1px;background:#888;min-height:0}
+#panes.vertical{flex-direction:column}
+#panes.reverse #plots{order:-1}
+section{display:flex;flex:1;flex-direction:column;min-width:0;min-height:0;background:white}
+nav{padding:6px 12px;gap:8px;border-bottom:1px solid var(--line);height:46px;background:#f5f5f5}
+nav button,nav select{height:32px;padding:0 8px}
+nav b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:550}
+#back{margin-left:auto}
+.handle{cursor:grab;touch-action:none;font-size:22px;color:#333;background:none;border:0}
+#panes:not(.split) .handle{display:none}
+#target{position:absolute;z-index:5;pointer-events:none;background:#2222;border:2px solid var(--ink)}
+#scene,.plotArea{position:relative;flex:1;min-height:0}
+#scene{background:#e6e6e6;touch-action:none;cursor:grab}
+#scene:active,.handle:active{cursor:grabbing}
+#plot{position:absolute;width:100%;height:100%}
+#chart{min-width:0;flex:1}
+#legend{font-size:13px;text-align:center;padding:8px;line-height:1.65;font-variant-numeric:tabular-nums}
+#legend span{white-space:nowrap}
+footer{padding:10px 0}
+footer div{font-size:16px}
+article{overflow:auto;line-height:1.7;font-size:16px;padding:2% max(6%,(100% - 740px)/2)}
+article h3{margin:1.6em 0 .4em}
+aside{background:#eee;border-left:1px solid var(--line);padding:14px 18px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+aside>*{flex-shrink:0}
+header{gap:10px;justify-content:space-between}
+.tools{display:flex;gap:8px}
+.tools button{flex:1;padding:0 4px}
+h2{font-size:17px;margin:0}
+#fields{flex:1 0 auto;display:grid}
+.row{display:grid;align-content:center;min-height:52px}
+#state{font-size:13px;margin-top:4px}
+.actions{padding-top:10px}
+@media(max-height:740px){
+aside{gap:6px;padding:10px 14px}
+.row{min-height:48px}
+input[type=range]{margin:7px 0}
+}
+@media(max-width:740px){
+main{height:auto;grid-template-columns:100%}
+#workspace{height:65dvh;min-height:440px}
+#workspace:has(.split){height:95dvh;min-height:650px}
+aside{border:0}
+footer div{font-size:14px}
+small{font-size:11px}
+}
+article table{border-collapse:collapse;margin:1em auto;text-align:center}
+article td{border:1px solid #aaa;padding:5px 14px}
+article{container-type:inline-size;min-width:0;min-height:0;flex:1}
+.shapeKey{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.shapeKey svg{width:100px}
+.forces{float:left;width:min(280px,100%);margin:0 18px 10px 0}
+article math{font-size:1.1em}
+.equations{clear:both;overflow-x:auto;padding:6px 0;line-height:2.4}
+.equations math{math-style:normal;margin:6px 0}
+@container (max-width:540px){
+  .forces{float:none;display:block;margin:auto}
+  .shapeKey svg{width:72px}
+  article td{padding:4px 8px}
+}
+article{overflow-wrap:anywhere}
+article p{min-width:0}
+article p:has(math){overflow-x:auto}
+article .equations{line-height:1.7}
+@container (max-width:280px){
+  .shapeKey{flex-direction:column;gap:2px}
+  article table{font-size:13px}
+  article td{padding:2px}
+}
+#plots{container-type:inline-size}
+@container (max-width:370px){
+  #plots nav{gap:3px;padding:5px}
+  #plots nav button,#plots select{padding:0 4px}
+  #plots select{font-size:12px}
+}
+#imageMenu{position:fixed;z-index:10;background:#fff;border:1px solid #777;padding:4px;box-shadow:0 4px 16px #0002;min-width:min(228px,96vw);max-width:96vw;max-height:96dvh;overflow:auto}
+#imageMenu button{width:100%;border:0;justify-content:flex-start;font-weight:500;text-align:left}
+#imageMenu button:last-child{border-top:1px solid #ccc;margin-top:3px}
+#imageMenu button:focus-visible,#imageMenu button:hover{background:#222;color:#fff;outline:none}
+#notice:not(:empty){position:fixed;z-index:11;left:50%;bottom:20px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;pointer-events:none}
+.originalProject{margin:2em 0;padding-top:1em;border-top:1px solid var(--line)}
+.originalProject h3{margin:0 0 .4em}
+.originalProject a{color:inherit;font-weight:600;text-underline-offset:3px}
+</style>
+<main>
+<div id="workspace">
+<div id="panes">
+<section id="flight">
+<nav><button class="handle">⠿</button><b id="title"></b><button id="back" hidden>×</button></nav>
+<div id="scene" tabindex="0" aria-haspopup="menu"><svg id="drawing" xmlns="http://www.w3.org/2000/svg" role="img">
+<g id="grid"></g><path id="trail" fill="none" stroke="red" stroke-linecap="round"/><g id="object"></g>
+</svg></div>
+<article hidden></article>
+</section>
+<section id="plots" hidden>
+<nav><button class="handle">⠿</button><select id="chart"></select><button id="close">×</button></nav>
+<div class="plotArea" tabindex="0" aria-haspopup="menu"><svg id="plot" xmlns="http://www.w3.org/2000/svg" role="img">
+<g id="plotAxes" font-family="system-ui,sans-serif" font-size="12" fill="#333" text-anchor="middle"></g>
+<defs><clipPath id="reveal"><rect id="visiblePart"/></clipPath></defs>
+<g id="curves" clip-path="url(#reveal)" stroke-width="2" fill="none" stroke-linejoin="round"><path/><path/><path/></g>
+<path id="cursor" stroke="#222"/>
+</svg></div><div id="legend"></div>
+</section>
+<div id="target" hidden></div>
+</div>
+<footer></footer>
+</div>
+<aside>
+<header><h2></h2><div id="langs"><button>RU</button><button>EN</button></div></header>
+<div class="tools"><button id="graphs"><span></span></button><button id="help"></button></div>
+<select id="shape"></select>
+<div id="fields"></div>
+<div class="tools"><button id="view"></button><button id="follow"></button></div>
+<b id="state"></b>
+<div class="actions"><button id="start"></button><button id="pause"></button></div>
+</aside>
+</main>
+<div id="imageMenu" role="menu" hidden>
+<button role="menuitem" data-action="svg" tabindex="-1"></button>
+<button role="menuitem" data-action="png" tabindex="-1"></button>
+<button role="menuitem" data-action="copy" tabindex="-1"></button>
+</div>
+<div id="notice" role="status"></div>
+<script>
+'use strict'
+// Camera-space vectors, with the eye at zero looking down the negative Z axis.
+const addScaled=(a,b,k)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k]
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+function normalize(a){
+  const length=Math.hypot(...a)||1
+  return a.map(x=>x/length)
+}
+const decimal=x=>Math.round(x*100)/100
+const pair=([x,y])=>decimal(x)+','+decimal(y)
+const near=.1
+
+function perspective(w,h,cx,cy,distance,yaw,pitch){
+  const rad=Math.PI/180, a=yaw*rad
+  const b=Math.cos(a-Math.PI)*pitch*rad, c=Math.sin(a-Math.PI)*pitch*rad
+  const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),cc=Math.cos(c),sc=Math.sin(c)
+  // Flying's original model-view order: translate, Ry, Rx, Rz, center.
+  function rotate(x,y,z){
+    const u=cc*x-sc*y,v=sc*x+cc*y,q=sb*v+cb*z
+    return [ca*u+sa*q,cb*v-sb*z,ca*q-sa*u]
+  }
+  function view(x,y,z=0){
+    const q=rotate(x-cx,y-cy,z)
+    q[1]-=.3
+    q[2]-=distance
+    return q
+  }
+  const focal=h/(2*Math.tan(Math.PI/12))
+  const project=([x,y,z])=>[w/2-focal*x/z,h/2+focal*y/z]
+  function line(a,b){
+    if(a[2]>-near&&b[2]>-near)return ''
+    if(a[2]>-near)a=clip(a,b)
+    if(b[2]>-near)b=clip(b,a)
+    return 'M'+pair(project(a))+'L'+pair(project(b))
+  }
+  return {rotate,view,project,line,focal,w,h}
+}
+
+function clip(a,b){
+  const t=(-near-a[2])/(b[2]-a[2])
+  return [a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]),-near]
+}
+
+// Iterative Douglas–Peucker in screen space. Compare against finite segments
+// so a vertical throw that doubles back keeps its highest point.
+function simplifiedPath(vertices){
+  if(vertices.length<2)return ''
+  const stack=[vertices.length-1]
+  let first=0,path='M'+pair(vertices[0])
+  while(stack.length){
+    const last=stack.at(-1)
+    const [x,y]=vertices[first]
+    const dx=vertices[last][0]-x,dy=vertices[last][1]-y
+    const length2=dx*dx+dy*dy
+    let worst=.4*.4,split=0
+    for(let i=first+1;i<last;i++){
+      const u=vertices[i][0]-x,v=vertices[i][1]-y
+      const k=length2?Math.max(0,Math.min(1,(u*dx+v*dy)/length2)):0
+      const ex=u-k*dx,ey=v-k*dy
+      const error=ex*ex+ey*ey
+      if(error>worst){worst=error;split=i}
+    }
+    if(split)stack.push(split)
+    else{
+      first=stack.pop()
+      path+='L'+pair(vertices[first])
+    }
+  }
+  return path
+}
+
+// Clip before simplifying. Never connect runs separated by the near plane.
+function trailSVG(camera,points,p){
+  if(!p.t)return ''
+  const {view,project}=camera
+  const run=[]
+  let path='',prev
+  for(let i=0;;i++){
+    const q=i<points.length&&points[i].t<p.t?points[i]:p
+    const next=view(q.x,q.y)
+    if(next[2]<=-near){
+      if(prev&&prev[2]>-near)run.push(project(clip(prev,next)))
+      run.push(project(next))
+    }else if(run.length){
+      run.push(project(clip(next,prev)))
+      path+=simplifiedPath(run)
+      run.length=0
+    }
+    if(q===p)break
+    prev=next
+  }
+  return path+simplifiedPath(run)
+}
+
+function gridSVG(camera,W,H,step,base,p,m){
+  const {view,project,line}=camera
+  const unit=step===1?1:base/60, extra=step===1?1:3
+  let grid='',labels=''
+  // Use the projected local XY basis for text, preserving the axis tilt.
+  function label(text,x,y){
+    const s=unit/100
+    const a=view(x,y),b=view(x+s,y),d=view(x,y-s)
+    if(Math.max(a[2],b[2],d[2])>-near)return
+    const [u,v]=project(a),[bx,by]=project(b),[dx,dy]=project(d)
+    const det=(bx-u)*(dy-v)-(by-v)*(dx-u)
+    if(Math.abs(det)<.002)return
+    const matrix=[bx-u,by-v,dx-u,dy-v,u,v].map(n=>n.toFixed(5)).join(' ')
+    labels+='<text transform="matrix('+matrix+')">'+text+'</text>'
+  }
+  const tick=i=>step===1?String(i).padStart(2,'\u00a0'):String(i)
+  for(let i=step;i<=W;i+=step){
+    grid+=line(view(i,0),view(i,H))
+    if(p.x<=80||i%2)label(tick(i),i-(step===1 ? .5:.4*unit),step===1?-.6:-unit)
+  }
+  for(let i=step;i<=H;i+=step){
+    grid+=line(view(0,i),view(W,i))
+    if(p.x<=80||i%2)label(tick(i),-unit,i-(step===1 ? .2:0))
+  }
+  label('X, '+m,W+extra,step===1?-.6:-unit)
+  label('Y, '+m,-1.5*unit,H+extra)
+  const axes=line(view(-1,0),view(W+extra,0))+line(view(0,-1),view(0,H+extra))
+  return '<path stroke="black" d="'+grid+'"/><path stroke="black" stroke-width="3" d="'+axes+'"/>'+
+    '<g font-family="Arial,sans-serif" font-size="54" font-weight="bold">'+labels+'</g>'
+}
+
+// Lighting is fixed in world coordinates. Evaluate it on the actual surface normals.
+function bodySVG(camera,p,r,shape){
+  const {rotate,view,project,focal,w,h}=camera
+  const center=view(p.x,p.y,r)
+  if(center[2]>=-near)return ''
+  const [x,y]=project(center),size=-focal*r/center[2]
+  if(x < -3*size||x>w+3*size||y < -3*size||y>h+3*size)return ''
+  const light=normalize(rotate(200,500,150))
+  const eye=normalize(center.map(x=>-x))
+  const halfway=normalize(addScaled(light,eye,1))
+  if(shape===0){
+    const highlight=halfway[2]>0 ? .18:0
+    const fx=.5+halfway[0]*.44,fy=.5-halfway[1]*.44
+    const stops=[[0,'#abe853'],[.23,'#91dc15'],[.65,'#659f00'],[1,'#508100']]
+    const shading=stops.map(([offset,color])=>'<stop offset="'+offset+'" stop-color="'+color+'"/>').join('')
+    return `<defs><radialGradient id="ball" cx="${fx}" cy="${fy}" r=".77">
+      ${shading}</radialGradient><radialGradient id="shine" cx="${fx}" cy="${fy}" r=".21">
+      <stop stop-color="white" stop-opacity="${highlight}"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+      </radialGradient></defs><g transform="translate(${x} ${y})"><circle r="${size}" fill="url(#ball)"/>
+      <circle r="${size}" fill="url(#shine)"/></g>`
+  }
+  const cone=shape===1, angle=Math.atan2(p.v,p.u)
+  const axis=rotate(Math.cos(angle),Math.sin(angle),0)
+  const across=rotate(-Math.sin(angle),Math.cos(angle),0),up=rotate(0,0,1)
+  const bottom=addScaled(center,axis,-r*(cone?2.5/6:1.25))
+  const top=addScaled(bottom,axis,2.5*r)
+  const color=cone?[0,150,255]:[255,0,80]
+  function shade(normal){
+    const diffuse=.23+.57*Math.max(0,dot(normal,light))
+    const shine=.17*Math.pow(Math.max(0,dot(normal,halfway)),36)
+    return 'rgb('+color.map(c=>Math.round(255*Math.min(1,diffuse*(c/255)**2.2+shine)**(1/2.2))).join(',')+')'
+  }
+  function outline(vertices,normal){
+    if(dot(vertices[0],normal)>=0)return ''
+    const path=[]
+    let a=vertices.at(-1)
+    for(const b of vertices){
+      if((a[2]>-near)!==(b[2]>-near))path.push(pair(project(clip(a,b))))
+      if(b[2]<=-near)path.push(pair(project(b)))
+      a=b
+    }
+    if(path.length<3)return ''
+    return 'M'+path.join('L')+'Z'
+  }
+  function painted(path,fill,seam=false){
+    if(!path)return ''
+    return '<path d="'+path+'" fill="'+fill+'"'+
+      (seam?' stroke="'+fill+'" stroke-width="1" stroke-linejoin="round"':'')+'/>'
+  }
+  const n=96,lower=[],upper=[]
+  function radial(i){
+    const a=i*2*Math.PI/n
+    return addScaled(across.map(x=>x*Math.cos(a)),up,Math.sin(a))
+  }
+  for(let i=0;i<n;i++){
+    const normal=radial(i)
+    lower.push(addScaled(bottom,normal,r))
+    if(!cone)upper.push(addScaled(top,normal,r))
+  }
+  // A cylinder has parallel generators. Merge the visible faces and shade
+  // across the projected axis with a single continuous gradient.
+  let sides='',surface=''
+  const samples=[]
+  const dx=axis[0]*center[2]-axis[2]*center[0]
+  const dy=axis[1]*center[2]-axis[2]*center[1]
+  const length=Math.hypot(dx,dy)||1
+  const ux=dy/length,uy=dx/length
+  for(let i=0;i<n;i++){
+    const j=(i+1)%n,normal=radial(i+.5)
+    if(cone){
+      const slope=normalize(addScaled(normal,axis,.4))
+      sides+=painted(outline([lower[i],lower[j],top],slope),shade(slope),true)
+    }else{
+      const path=outline([lower[i],lower[j],upper[j],upper[i]],normal)
+      if(!path)continue
+      surface+=path
+      const [u,v]=project(addScaled(center,normal,r))
+      samples.push({pos:(u-x)*ux+(v-y)*uy,color:shade(normal)})
+    }
+  }
+  if(surface){
+    samples.sort((a,b)=>a.pos-b.pos)
+    const start=samples[0].pos,end=samples.at(-1).pos
+    const stops=samples.map(s=>'<stop offset="'+((s.pos-start)/(end-start||1))+'" stop-color="'+s.color+'"/>').join('')
+    sides=`<defs><linearGradient id="side" gradientUnits="userSpaceOnUse"
+      x1="${x+start*ux}" y1="${y+start*uy}" x2="${x+end*ux}" y2="${y+end*uy}">${stops}</linearGradient></defs>`+
+      painted(surface,'url(#side)')
+  }
+  const back=axis.map(x=>-x)
+  return sides+painted(outline(lower,back),shade(back))+
+    (cone?'':painted(outline(upper,axis),shade(axis)))
+}
+
+if(typeof module!=='undefined')module.exports={perspective,gridSVG,bodySVG,trailSVG,simplifiedPath}
+</script>
+<script>
+// SI units. State vector: x, y, vx, vy, distance along the trajectory.
+function simulate([r,y,vx,vy,m,g,rho],shape) {
+  const k = [0.47,0.5,0.82][shape]*rho*Math.PI*r*r/(2*m)
+  function derivative([x,y,u,v]) {
+    const speed=Math.sqrt(u*u+v*v)
+    return [u,v,-k*speed*u,-g-k*speed*v,speed]
+  }
+  const add=(a,b,h)=>a.map((v,i)=>v+h*b[i])
+  function step(a,h) {
+    const b=derivative(a), c=derivative(add(a,b,h/2))
+    const d=derivative(add(a,c,h/2)), e=derivative(add(a,d,h))
+    return a.map((v,i)=>v+h*(b[i]+2*c[i]+2*d[i]+e[i])/6)
+  }
+  let t=0,a=[0,y,vx,vy,0]
+  function sample([x,y,u,v,s],t) {
+    const K=m*(u*u+v*v)/2, U=m*g*y
+    return {x,y,u,v,s,t,K,U,E:K+U}
+  }
+  const points=[sample(a,t)]
+  if(y===0 && vy<=0) return points
+  for(;;) {
+    // Resolve fast drag transients. Once at terminal velocity, motion is linear.
+    const speed=Math.hypot(a[2],a[3])
+    const settled=k && a[3]<0 && Math.abs(a[2])<1e-10 && Math.abs(g+k*speed*a[3])<1e-10
+    if(settled) {
+      points.push(sample([a[0],0,0,a[3],a[4]+a[1]],t-a[1]/a[3]))
+      break
+    }
+    let h=Math.min(1/120,0.05/(k*speed+Math.sqrt(k*g)))
+    let next=step(a,h)
+    if(next[1]<=0) {
+      let lo=0
+      for(let j=0;j<40;j++) {
+        const mid=(lo+h)/2
+        if(step(a,mid)[1]>0) lo=mid
+        else h=mid
+      }
+      next=step(a,h)
+      next[1]=0
+    }
+    t+=h
+    a=next
+    points.push(sample(a,t))
+    if(!a[1]) break
+  }
+  return points
+}
+if(typeof module!=='undefined') module.exports=simulate
+</script>
+<script>
+// Original paragraphs and inline figures from help.chm, followed by the translation.
+const helpSections=[
+  [
+    "Физико-математическое описание процесса",
+    "Пусть тело массой @1 выпущено с некоторой начальной скоростью @2, составляющей угол @3 с горизонтом. В среде с ненулевой плотностью на него будет действовать сила сопротивления, направление которой в каждой точке траектории противоположно вектору скорости, а величина прямо пропорциональна квадрату скорости, т.е. @4.",
+    "@5, где @6 – аэродинамический коэффициент тела, @7 – плотность среды, @8 – радиус тела.",
+    "Форма",
+    "@6",
+    "@9",
+    "0,47",
+    "@10",
+    "0,50",
+    "@11",
+    "0,82",
+    "@12 Зафиксируем тело в произвольной точке траектории (см. рисунок), изобразим силы, действующие на него, и запишем уравнение движения:",
+    "@13 или @14.",
+    "Спроектировав векторы @15 и @16 на координатные оси @17 и @18, получим систему дифференциальных уравнений второго порядка:",
+    "@19",
+    "Для решения системы воспользуемся Классическим методом Рунге-Кутты 4 порядка:",
+    "@20, @21",
+    "Тогда приближенные значения в последующих точках вычисляются по итерационным формулам:",
+    "@22, @23.",
+    "Вычисление нового значения проходит в четыре стадии:",
+    "@24,<br>@25;",
+    "@26,<br>@27;",
+    "@28,<br>@29;",
+    "@30,<br>@31."
+  ],
+  [
+    "Physical and mathematical description of the process",
+    "Let a body of mass @1 be launched with initial velocity @2 at an angle @3 to the horizontal. In a medium of nonzero density, the drag force at each point of the trajectory acts opposite to the velocity vector. Its magnitude is directly proportional to the square of the speed, i.e. @4.",
+    "@5, where @6 is the drag coefficient of the body, @7 is the density of the medium and @8 is the radius of the body.",
+    "Shape",
+    "@6",
+    "@9",
+    "0.47",
+    "@10",
+    "0.50",
+    "@11",
+    "0.82",
+    "@12 Consider the body at an arbitrary point on its trajectory (see figure), draw the forces acting on it and write the equation of motion:",
+    "@13 or @14.",
+    "Projecting vectors @15 and @16 onto the coordinate axes @17 and @18 gives a system of second-order differential equations:",
+    "@19",
+    "To solve the system, we use the classical fourth-order Runge–Kutta method:",
+    "@20, @21",
+    "The approximate values at subsequent points are then calculated using the iterative formulas:",
+    "@22, @23.",
+    "Each new value is calculated in four stages:",
+    "@24,<br>@25;",
+    "@26,<br>@27;",
+    "@28,<br>@29;",
+    "@30,<br>@31."
+  ]
+]
+
+// Numbers correspond to the inline objects in help.chm.
+function helpObjects(english){
+  const drag=english?'drag':'сопр'
+  const parts={}
+  const id=x=>'<mi>'+x+'</mi>'
+  const op=x=>'<mo>'+x+'</mo>'
+  const num=x=>'<mn>'+x+'</mn>'
+  const row=x=>'<mrow>'+x+'</mrow>'
+  const sub=(x,y)=>'<msub>'+x+row(y)+'</msub>'
+  const pow=(x,y)=>'<msup>'+row(x)+row(y)+'</msup>'
+  const sq=x=>pow(x,num(2))
+  const frac=(x,y)=>'<mfrac>'+row(x)+row(y)+'</mfrac>'
+  const vec=x=>'<mover accent="true">'+id(x)+op('→')+'</mover>'
+  const par=x=>op('(')+x+op(')')
+  const eq=op('='),minus=op('−'),plus=op('+'),dot=op('·')
+  const m=id('m'),v=id('v'),f=id('f'),g=id('g'),n=id('n')
+  const force=(vector=false)=>sub(vector?vec('F'):id('F'),'<mtext>'+drag+'</mtext>')
+  const gravity=m+vec('g')
+  const velocity=a=>sub(v,id(a))
+  const vn=(a,next=false)=>'<msubsup>'+v+id(a)+row(n+(next?plus+num(1):''))+'</msubsup>'
+  const k=(a,i)=>sub(id('k'),id(a)+num(i))
+  const math=(i,x)=>parts[i]='<math>'+x+'</math>'
+  math(1,m)
+  math(2,sub(vec('v'),num(0)))
+  math(3,id('α'))
+  math(4,force()+eq+f+dot+sq(v))
+  math(5,f+eq+frac(num(1),num(2))+id('d')+id('ρ')+id('π')+sq(id('R')))
+  math(6,id('d'))
+  math(7,id('ρ'))
+  math(8,id('R'))
+  const outlines=['<circle cx="79" cy="16" r="13"/>','<path d="M65 16 92 3V29Z"/>','<rect x="56" y="4" width="46" height="24"/>']
+  outlines.forEach((shape,i)=>{
+    const name=(english?['Sphere','Cone','Cylinder']:['сфера','конус','цилиндр'])[i]
+    parts[9+i]='<span class="shapeKey">'+name+'<svg aria-hidden="true" viewBox="0 0 108 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16H40M32 12L40 16 32 20"/>'+shape+'</svg></span>'
+  })
+  parts[12]=forceDiagram(english)
+  math(13,vec('F')+eq+m+vec('a'))
+  math(14,gravity+plus+force(true)+eq+m+vec('a'))
+  math(15,gravity)
+  math(16,force(true))
+  math(17,id('O')+id('x'))
+  math(18,id('O')+id('y'))
+  const d='<mi mathvariant="normal">d</mi>',dt=d+id('t')
+  const dragPerMass=frac(f,m)
+  const equations=[]
+  for(const [j,a] of ['x','y'].entries()){
+    const axis=id(a),va=velocity(a)
+    const weight=j?minus+m+g:''
+    const trig='<mi>'+(j?'sin':'cos')+'</mi>'+par(id('α'))
+    const projection=sub(id('F'),'<mtext>'+drag+'</mtext>'+axis)
+    const terms=[m+frac(sq(d)+axis,d+sq(id('t'))),
+      (j?m+sub(g,axis)+plus:'')+projection,
+      weight+minus+force()+dot+trig,
+      weight+minus+f+dot+sq(v)+dot+trig,
+      weight+minus+f+dot+v+dot+va,
+      weight+minus+f+v+frac(d+axis,dt)]
+    equations.push('<mtr><mtd>'+terms.slice(0,3).join(eq)+'</mtd></mtr>',
+      '<mtr><mtd>'+eq+terms.slice(3).join(eq)+op(j?'.':';')+'</mtd></mtr>')
+    const acceleration=j?minus+g+minus:minus
+    math(20+j,va+op('′')+eq+acceleration+dragPerMass+v+va)
+    math(22+j,vn(a,true)+eq+vn(a)+plus+frac(num(1),num(6))+
+      par(k(a,1)+plus+num(2)+k(a,2)+plus+num(2)+k(a,3)+plus+k(a,4)))
+    for(let stage=1;stage<=4;stage++){
+      function component(axis){
+        if(stage===1)return vn(axis)
+        const delta=k(axis,stage-1)
+        return par(vn(axis)+plus+(stage===4?delta:frac(delta,num(2))))
+      }
+      const speed='<msqrt>'+sq(component('x'))+plus+sq(component('y'))+'</msqrt>'
+      math(24+2*(stage-1)+j,k(a,stage)+eq+id('h')+dot+
+        par(acceleration+dragPerMass+dot+speed+dot+component(a)))
+    }
+  }
+  math(19,op('{')+'<mtable columnalign="left">'+equations.join('')+'</mtable>')
+  return parts
+}
+
+function forceDiagram(english){
+  const title=english?'Velocity components and forces':'Проекции скорости и действующие силы'
+  return `<svg class="forces" role="img" aria-label="${title}" viewBox="0 0 280 280">
+    <defs><marker id="arrow" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 4 0 8Z"/></marker></defs>
+    <g fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow)">
+      <path d="M12 248H270"/><path d="M42 269V10"/>
+      <path d="M42 198L70 139"/><path d="M28 248V198" marker-start="url(#arrow)"/>
+      <path d="M148 98H252"/><path d="M148 98V28"/><path d="M148 98L252 28"/>
+      <path d="M148 98V160"/><path d="M148 98L99 131"/>
+    </g>
+    <g stroke="currentColor" fill="none">
+      <path d="M12 198H82M42 198h20a20 20 0 0 0-11-18M176 98a28 28 0 0 0-5-16"/>
+      <path d="M148 28H252V98" stroke-dasharray="3 3" stroke="#888"/>
+    </g>
+    <circle cx="42" cy="198" r="3"/><circle cx="148" cy="98" r="3"/>
+    <g stroke="currentColor" stroke-width="1" marker-end="url(#arrow)">
+      <path d="M51 124h10"/><path d="M244 10h10"/><path d="M202 104h10"/>
+      <path d="M124 55h10"/><path d="M168 143h10"/><path d="M50 104h11"/>
+    </g>
+    <g font-family="Georgia,serif" font-style="italic" font-size="16">
+      <text x="260" y="268">x</text><text x="25" y="18">y</text>
+      <text x="51" y="135">v<tspan dy="4" font-size="12">0</tspan></text><text x="64" y="191">α₀</text><text x="6" y="226">y₀</text>
+      <text x="244" y="21">v</text><text x="179" y="91">α</text>
+      <text x="202" y="115">v<tspan dy="4" font-size="12">x</tspan></text><text x="124" y="66">v<tspan dy="4" font-size="12">y</tspan></text>
+      <text x="155" y="154">mg</text><text x="50" y="115">F<tspan dy="4" font-size="12">${english?'drag':'сопр'}</tspan></text>
+    </g>
+  </svg>`
+}
+</script>
+<script>
+'use strict'
+const $=s=>document.querySelector(s)
+const scene=$('#scene'),shape=$('#shape'),chart=$('#chart'),panes=$('#panes'),plots=$('#plots')
+let en=false,mode=0,following=false,t=0,last=0,frame,points,end,peak
+let yaw=0,pitch=0,zoom=1
+const tr=(ru,eng)=>en?eng:ru
+const params=[
+ ['Радиус R','Radius R',1,.01,2,.01,'м','m'],
+ ['Высота y₀','Height y₀',8,0,16,1,'м','m'],
+ ['Скорость vₓ₀','Velocity vₓ₀',5,0,10,1,'м/с','m/s'],
+ ['Скорость vᵧ₀','Velocity vᵧ₀',0,-10,10,1,'м/с','m/s'],
+ ['Масса m','Mass m',10,.1,100,.1,'кг','kg'],
+ ['Ускорение g','Gravity g',9.78,1,100,.01,'м/с²','m/s²'],
+ ['Плотность ρ','Density ρ',1.29,0,10,.01,'кг/м³','kg/m³']
+]
+const ranges=params.map(([ru,eng,v,min,max,step])=>{
+  const row=document.createElement('div')
+  row.className='row'
+  row.innerHTML='<label><span></span><input type="number"></label><input type="range">'
+  $('#fields').append(row)
+  const [num,range]=row.querySelectorAll('input')
+  for(const input of [range,num]) Object.assign(input,{min,max,step,value:v})
+  function sync(){
+    num.value=range.value
+    range.style.setProperty('--p',100*(range.value-min)/(max-min)+'%')
+  }
+  sync()
+  range.oninput=()=>{sync();reset()}
+  num.onchange=()=>{if(num.value)range.value=num.value;sync();reset()}
+  num.onkeydown=e=>{if(e.key==='Enter')num.blur()}
+  return range
+})
+function options(el,items){
+  const i=el.selectedIndex
+  el.replaceChildren(...items.map(name=>new Option(name)))
+  el.selectedIndex=Math.max(0,i)
+}
+function language(english){
+  en=english
+  document.documentElement.lang=en?'en':'ru'
+  $('#langs').querySelectorAll('button').forEach((b,i)=>{
+    b.classList.toggle('active',Boolean(i)===en)
+    b.onclick=()=>language(Boolean(i))
+  })
+  $('#graphs span').textContent=tr('Графики','Graphs')
+  $('#help').textContent=tr('Справка','Help')
+  $('#close').title=tr('Закрыть график','Close graph')
+  $('#back').title=tr('Вернуться к полёту','Return to flight')
+  for(const handle of document.querySelectorAll('.handle'))handle.title=tr('Перетащите к краю рабочей области или нажмите для обмена местами','Drag to a workspace edge or click to swap')
+  helpText()
+  $('h2').textContent=tr('Параметры','Parameters')
+  $('#view').textContent=tr('Сбросить вид','Reset view')
+  $('#follow').textContent=tr('Следить','Follow')
+  options(shape,tr(['Сфера','Конус','Цилиндр'],['Sphere','Cone','Cylinder']))
+  options(chart,tr(['Энергия от времени','Энергия от пути','X от времени','Y от времени'],['Energy vs time','Energy vs distance','X vs time','Y vs time']))
+  ranges.forEach((range,i)=>{
+    const [a,b,,,,,ru,eng]=params[i]
+    const name=tr(a,b)+', '+tr(ru,eng)
+    range.parentNode.querySelector('span').textContent=name
+    range.setAttribute('aria-label',name)
+  })
+  draw()
+}
+function reset(){
+  cancelAnimationFrame(frame)
+  mode=t=0
+  points=simulate(ranges.map(r=>+r.value),shape.selectedIndex)
+  end=points.at(-1)
+  peak=points.reduce((y,p)=>Math.max(y,p.y),0)
+  draw()
+}
+function tick(now){
+  t=Math.min(end.t,t+Math.max(0,now-last)/1000)
+  last=now
+  if(t>=end.t)mode=3
+  else frame=requestAnimationFrame(tick)
+  draw()
+}
+function play(){
+  mode=1
+  last=performance.now()
+  frame=requestAnimationFrame(tick)
+  draw()
+}
+shape.onchange=reset
+$('#start').onclick=()=>{
+  if(mode===1||mode===2)return reset()
+  t=0
+  play()
+}
+$('#pause').onclick=()=>{
+  if(mode===2)return play()
+  cancelAnimationFrame(frame)
+  mode=2
+  draw()
+}
+$('#follow').onclick=()=>{
+  following=!following
+  $('#follow').classList.toggle('active',following)
+  draw()
+}
+$('#view').onclick=()=>{
+  yaw=pitch=0
+  zoom=1
+
+  draw()
+}
+const clamp=(v,l,h)=>Math.max(l,Math.min(v,h))
+scene.onpointerdown=e=>{if(e.button===0&&!e.ctrlKey)scene.setPointerCapture(e.pointerId)}
+scene.onpointermove=e=>{
+  if(!scene.hasPointerCapture(e.pointerId))return
+  yaw=clamp(yaw+e.movementX,-90,90)
+  pitch=clamp(pitch-e.movementY,-90,90)
+  draw()
+}
+scene.onwheel=e=>{
+  hideMenu()
+  e.preventDefault()
+  zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.5,4)
+  draw()
+}
+
+function current(){
+  let i=0,j=points.length-1
+  if(t>=end.t)return end
+  while(j-i>1){
+    const mid=(i+j)>>1
+    if(points[mid].t<=t)i=mid
+    else j=mid
+  }
+  const a=points[i],b=points[j],p={}
+  for(const key in a)p[key]=a[key]+(b[key]-a[key])*(t-a.t)/(b.t-a.t)
+  return p
+}
+const readouts=['t','x','y','u','v'].map(key=>{
+  const box=document.createElement('div')
+  const label=document.createElement('small'),value=document.createTextNode('')
+  box.append(label,value)
+  $('footer').append(box)
+  return {key,label,value}
+})
+let lastMode,lastLanguage
+function updateControls(p,m,s){
+  if(lastLanguage!==en){
+    const labels=[tr('Время','Time')+', '+s,'X, '+m,'Y, '+m,'vₓ, '+m+'/'+s,'vᵧ, '+m+'/'+s]
+    readouts.forEach(({label},i)=>label.textContent=labels[i])
+  }
+  if(lastMode!==mode||lastLanguage!==en){
+    $('#state').textContent=tr(['Готово к старту','Полёт','На паузе','Полёт завершён'],['Ready','In flight','Paused','Landed'])[mode]
+    $('#start').textContent=mode===1||mode===2?tr('■  Стоп','■  Stop'):tr('▶  Старт','▶  Start')
+    $('#pause').disabled=!mode||mode===3
+    $('#pause').textContent=mode===2?tr('Дальше','Resume'):tr('Ⅱ  Пауза','Ⅱ  Pause')
+    lastMode=mode
+    lastLanguage=en
+  }
+  for(const {key,value} of readouts){
+    const text=format(p[key])
+    if(value.data!==text)value.data=text
+  }
+}
+function draw(){
+  const p=current(),m=tr('м','m'),s=tr('с','s')
+  updateControls(p,m,s)
+  if(!plots.hidden)graph(p)
+  if(scene.hidden)return
+  const w=scene.clientWidth,h=scene.clientHeight
+  if(!w||!h)return
+
+  const ymax=Math.max(p.y,p.v<0&&points[0].v>0?peak:points[0].y)
+  const step=p.x<19&&ymax<19?1:5
+  const W=(Math.floor(p.x/step)+2)*step,H=(Math.floor(ymax/step)+2)*step
+  const cx=following?p.x:(p.x+2)/2,cy=following?p.y:(ymax+2)/2
+  // FlyingMain.cpp stores scale as an int. Only manual zoom changes
+  // the camera distance independently of the model and lettering.
+  const scale=Math.trunc(Math.max(3*ymax,1.7*p.x))
+  const base=scale<=15?18:scale
+  const radius=base/80
+  const distance=base/zoom
+  const camera=perspective(w,h,cx,cy,distance,yaw,pitch)
+  const svg=$('#drawing')
+  svg.setAttribute('viewBox','0 0 '+w+' '+h)
+  svg.setAttribute('aria-label',$('#title').textContent)
+  const gridKey=[w,h,cx,cy,distance,yaw,pitch,W,H,step,base,p.x>80,m].join('/')
+  const grid=$('#grid')
+  if(grid.dataset.key!==gridKey){
+    grid.innerHTML=gridSVG(camera,W,H,step,base,p,m)
+    grid.dataset.key=gridKey
+  }
+  $('#trail').setAttribute('d',trailSVG(camera,points,p))
+  $('#object').innerHTML=bodySVG(camera,p,radius,shape.selectedIndex)
+}
+function format(n){return n.toFixed(2).replace('.',en?'.':',')}
+
+let chartCache
+function graph(p=current()){
+  const svg=$('#plot'),w=svg.clientWidth,h=svg.clientHeight
+  if(w<=88||h<=78)return
+  const index=chart.selectedIndex
+  if(!chartCache||chartCache.points!==points||chartCache.index!==index||
+     chartCache.w!==w||chartCache.h!==h||chartCache.en!==en){
+    chartCache=prepareChart(svg,w,h,index)
+  }
+  const {X,values}=chartCache
+  const u=X(p)
+  $('#visiblePart').setAttribute('width',u)
+  $('#cursor').setAttribute('d','M'+u+' 32V'+(h-46))
+  for(const {key,node} of values){
+    const text=format(p[key])
+    if(node.data!==text)node.data=text
+  }
+}
+
+function prepareChart(svg,w,h,index){
+  svg.setAttribute('viewBox','0 0 '+w+' '+h)
+  svg.setAttribute('aria-label',chart.value)
+  const energy=index<2
+  const keys=energy?['K','U','E']:[index===2?'x':'y']
+  const colors=energy?['#0000ff','#00ce00','#ff0000']:['#00b800']
+  const x=index===1?'s':'t',maxX=end[x]||1
+  const maxY=(energy?points[0].E:index===2?end.x:peak)||1
+  const width=w-88,height=h-78
+  const unit=tr('м','m')
+  const axes=$('#plotAxes')
+  const text=(x,y,value)=>'<text x="'+x+'" y="'+y+'">'+value+'</text>'
+  let lines='',labels=text(65,17,energy?tr('Энергия, Дж','Energy, J'):keys[0].toUpperCase()+', '+unit)
+  labels+=text(w/2,h-4,index===1?tr('Путь, м','Distance, m'):tr('Время, с','Time, s'))
+  const count=width<220?2:4
+  for(let i=0;i<=count;i++){
+    const u=65+width*i/count,v=32+height*(1-i/count)
+    lines+='M'+u+' 32V'+(h-46)+'M65 '+v+'H'+(w-23)
+    labels+=text(u,h-27,format(maxX*i/count))+text(31,v+4,format(maxY*i/count))
+  }
+  axes.innerHTML='<path stroke="#ccc" d="'+lines+'"/>'+labels
+  const X=q=>decimal(65+width*q[x]/maxX)
+  const Y=(q,k)=>decimal(h-46-height*q[k]/maxY)
+  const curves=$('#curves')
+  $('#visiblePart').setAttribute('height',h)
+  for(let i=keys.length;i<3;i++)curves.children[i].removeAttribute('d')
+  const names=tr(['Кинетическая','Потенциальная','Полная'],['Kinetic','Potential','Total'])
+  const legend=$('#legend')
+  legend.replaceChildren()
+  const values=keys.map((key,i)=>{
+    const path='M'+points.map(q=>X(q)+','+Y(q,key)).join(' ')
+    curves.children[i].setAttribute('d',path)
+    curves.children[i].setAttribute('stroke',colors[i])
+    const span=document.createElement('span'),node=document.createTextNode('')
+    span.style.color=(!energy||key==='U')?'#078407':colors[i]
+    span.append((energy?names[i]:key.toUpperCase())+' ',node,' '+(energy?tr('Дж','J'):unit))
+    if(i)legend.append(' · ')
+    legend.append(span)
+    return {key,node}
+  })
+  return {points,index,w,h,en,X,values}
+}
+function addGraphCaptions(copy,width,height){
+  const legend=Array.from($('#legend').querySelectorAll('span'))
+  const total=height+40+legend.length*22
+  copy.setAttribute('viewBox','0 -32 '+width+' '+total)
+  copy.setAttribute('width',width)
+  copy.setAttribute('height',total)
+  copy.insertAdjacentHTML('afterbegin','<rect y="-32" width="'+width+'" height="'+total+'" fill="white"/>')
+  function caption(value,y,color){
+    const label=document.createElementNS(copy.namespaceURI,'text')
+    label.setAttribute('x',10)
+    label.setAttribute('y',y)
+    label.setAttribute('fill',color)
+    label.setAttribute('font-family','sans-serif')
+    label.setAttribute('font-size','14')
+    label.textContent=value
+    copy.append(label)
+  }
+  caption(chart.value,-10,'black')
+  legend.forEach((span,i)=>caption(span.textContent,height+18+i*22,span.style.color))
+}
+function snapshot(source){
+  const copy=source.cloneNode(true)
+  const {width,height}=source.viewBox.baseVal
+  const isGraph=source.id==='plot'
+  const name=isGraph?chart.value:shape.value
+  if(isGraph){
+    addGraphCaptions(copy,width,height)
+  }else{
+    copy.setAttribute('width',width)
+    copy.setAttribute('height',height)
+    copy.insertAdjacentHTML('afterbegin','<rect width="100%" height="100%" fill="#e6e6e6"/>')
+    copy.querySelector('#grid').removeAttribute('data-key')
+  }
+  const xml=new XMLSerializer().serializeToString(copy)
+  return {name,svg:new Blob([xml],{type:'image/svg+xml'})}
+}
+
+// Rasterize only the captured SVG, and only for PNG or the clipboard.
+async function rasterize(svg){
+  const url=URL.createObjectURL(svg)
+  try{
+    const image=new Image()
+    image.src=url
+    await image.decode()
+    const scale=Math.min(2,4096/Math.max(image.width,image.height))
+    const canvas=document.createElement('canvas')
+    canvas.width=Math.round(image.width*scale)
+    canvas.height=Math.round(image.height*scale)
+    canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height)
+    return await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(),'image/png'))
+  }finally{
+    URL.revokeObjectURL(url)
+  }
+}
+function download(blob,name){
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(blob)
+  link.download=name
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),10000)
+}
+
+const menu=$('#imageMenu'),items=[...menu.querySelectorAll('button')]
+let captured,menuOwner,noticeTimer
+function notice(message){
+  const el=$('#notice')
+  el.textContent=message
+  clearTimeout(noticeTimer)
+  noticeTimer=setTimeout(()=>el.textContent='',3500)
+}
+function hideMenu(restore=false){
+  if(menu.hidden)return
+  menu.hidden=true
+  captured=null
+  if(restore)menuOwner.focus({preventScroll:true})
+}
+function openMenu(owner,source,x,y){
+  menuOwner=owner
+  captured=snapshot(source)
+  items[0].textContent=tr('Сохранить как SVG','Save as SVG')
+  items[1].textContent=tr('Сохранить как PNG','Save as PNG')
+  items[2].textContent=tr('Копировать изображение','Copy image')
+  menu.setAttribute('aria-label',captured.name)
+  menu.hidden=false
+  menu.style.left=clamp(x,4,innerWidth-menu.offsetWidth-4)+'px'
+  menu.style.top=clamp(y,4,innerHeight-menu.offsetHeight-4)+'px'
+  items[0].focus({preventScroll:true})
+}
+for(const [owner,source] of [[scene,$('#drawing')],[$('.plotArea'),$('#plot')]]){
+  owner.oncontextmenu=e=>{
+    e.preventDefault()
+    openMenu(owner,source,e.clientX,e.clientY)
+  }
+  owner.onkeydown=e=>{
+    if(e.key==='ContextMenu'||(e.shiftKey&&e.key==='F10')){
+      e.preventDefault()
+      const rect=owner.getBoundingClientRect()
+      openMenu(owner,source,rect.left+rect.width/2,rect.top+rect.height/2)
+    }
+  }
+}
+menu.onclick=async e=>{
+  const action=e.target.closest('button')?.dataset.action
+  if(!action||!captured)return
+  const {name,svg}=captured
+  hideMenu(true)
+  try{
+    if(action==='svg')download(svg,name+'.svg')
+    else if(action==='png')download(await rasterize(svg),name+'.png')
+    else{
+      if(!navigator.clipboard?.write||!window.ClipboardItem)throw Error('Clipboard unavailable')
+      await navigator.clipboard.write([new ClipboardItem({'image/png':rasterize(svg)})])
+      notice(tr('Изображение скопировано','Image copied'))
+    }
+  }catch{
+    notice(action==='copy'?tr('Не удалось скопировать. Сохраните PNG.','Could not copy. Save as PNG instead.'):
+      tr('Не удалось сохранить изображение','Could not save image'))
+  }
+}
+menu.onkeydown=e=>{
+  if(e.key==='Escape'){
+    e.stopPropagation()
+    hideMenu(true)
+  }else if(e.key==='Tab')hideMenu(true)
+  else if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){
+    e.preventDefault()
+    const i=items.indexOf(document.activeElement)
+    const next=e.key==='Home'?0:e.key==='End'?items.length-1:i+(e.key==='ArrowUp'?-1:1)
+    items[(next+items.length)%items.length].focus()
+  }
+}
+document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))hideMenu()},true)
+for(const event of ['blur','resize','scroll'])window.addEventListener(event,()=>hideMenu())
+const helpCache=new Map()
+function helpText(){
+  $('#title').textContent=scene.hidden?tr('Справка','Help'):tr('Полёт тела в среде с сопротивлением','Projectile motion with drag')
+  if(!scene.hidden)return
+  const article=$('article')
+  if(!helpCache.has(en))helpCache.set(en,buildHelp())
+  const nodes=helpCache.get(en)
+  if(article.firstChild!==nodes[0])article.replaceChildren(...nodes)
+}
+function buildHelp(){
+  const article=document.createElement('article')
+  article.innerHTML=tr(
+    '<p>Программа представляет собой виртуальную лабораторию, в которой смоделирован полет тела в среде с сопротивлением. Изменяя размеры и форму тела, его начальное положение и скорость, а так же плотность среды и ускорение свободного падения можно пронаблюдать траекторию полета тела в условиях не только близких к земным, но и при таких, которые сложно или опасно воссоздавать в реальных условиях.</p>',
+    '<p>This virtual laboratory models projectile motion in a medium with drag. Change the size and shape of the object, its starting height and velocity, the density of the medium and gravitational acceleration to explore both Earth-like conditions and situations that would be difficult or dangerous to reproduce in real life.</p>')
+  const rows=helpSections[Number(en)]
+  const table=[3,5,7,9].map(i=>'<tr><td>'+rows[i]+'</td><td>'+rows[i+1]+'</td></tr>').join('')
+  const parts=helpObjects(en)
+  const paragraphs=items=>items.map(value=>{
+    const block=/^@(19|2[02468]|30)\b/.test(value)
+    return '<p'+(block?' class="equations"':'')+'>'+value+'</p>'
+  }).join('')
+  const body='<h3>'+rows[0]+'</h3>'+paragraphs(rows.slice(1,3))+
+    '<table>'+table+'</table>'+paragraphs(rows.slice(11))
+  article.insertAdjacentHTML('beforeend',body.replace(/@(\d+)/g,(_,n)=>parts[n]))
+  article.insertAdjacentHTML('beforeend',`
+    <div class="originalProject">
+      <h3>${tr('Скачать оригинальный проект 2012 года','Download the original 2012 project')}</h3>
+      <a href="Flying.iso" download>Flying.iso</a> · ${tr('15,1 МБ','15.1 MB')}
+    </div>`)
+  return [...article.childNodes]
+}
+function toggleHelp(){
+  scene.hidden=!scene.hidden
+  $('article').hidden=$('#back').hidden=!scene.hidden
+  $('#help').classList.toggle('active',scene.hidden)
+  helpText()
+  draw()
+}
+let arranged=false
+function showGraph(show,index=chart.selectedIndex){
+  if(!arranged)panes.classList.toggle('vertical',panes.clientWidth<680)
+  panes.classList.toggle('split',show)
+  $('#graphs').classList.toggle('active',show)
+  plots.hidden=!show
+  chart.selectedIndex=index
+  draw()
+}
+$('#close').onclick=()=>showGraph(false)
+$('#graphs').onclick=()=>showGraph(plots.hidden)
+$('#help').onclick=$('#back').onclick=toggleHelp
+chart.onchange=()=>graph()
+window.onkeydown=e=>{
+  if(/^F[15678]$/.test(e.key)){
+    hideMenu()
+    e.preventDefault()
+    if(e.key==='F1')toggleHelp()
+    else showGraph(true,+e.key.slice(1)-5)
+  }
+  if(e.key==='Escape'&&scene.hidden)toggleHelp()
+}
+const target=$('#target')
+for(const handle of document.querySelectorAll('.handle')){
+  const isGraph=handle.closest('section')===plots
+  let start,vertical,first
+  handle.onpointerdown=e=>{
+    if(e.button!==0)return
+    handle.setPointerCapture(e.pointerId)
+    start=[e.clientX,e.clientY]
+  }
+  handle.onpointermove=e=>{
+    if(!handle.hasPointerCapture(e.pointerId)||!start)return
+    if(Math.hypot(e.clientX-start[0],e.clientY-start[1])<6)return
+    const box=panes.getBoundingClientRect()
+    const x=(e.clientX-box.left)/box.width-.5,y=(e.clientY-box.top)/box.height-.5
+    vertical=Math.abs(y)>Math.abs(x)
+    first=(vertical?y:x)<0
+    target.hidden=false
+    Object.assign(target.style,{left:vertical||first?'0':'50%',top:!vertical||first?'0':'50%',
+      width:vertical?'100%':'50%',height:vertical?'50%':'100%'})
+  }
+  handle.onpointerup=()=>{
+    if(!start)return
+    if(target.hidden)panes.classList.toggle('reverse')
+    else{
+      panes.classList.toggle('vertical',vertical)
+      panes.classList.toggle('reverse',isGraph===first)
+    }
+    arranged=true
+    target.hidden=true
+    start=null
+  }
+  handle.onlostpointercapture=()=>{target.hidden=true;start=null}
+  handle.onclick=e=>{if(e.detail===0)panes.classList.toggle('reverse')}
+}
+shape.add(new Option(''))
+reset()
+language(false)
+const observer=new ResizeObserver(draw)
+observer.observe(scene)
+observer.observe($('.plotArea'))
+</script>
+
+</html>

@@ -1,0 +1,113 @@
+*{box-sizing:border-box}
+body{margin:0;background:#eee;color:#151515;font:14px system-ui,sans-serif;--line:#aaa;--ink:#222;accent-color:var(--ink)}
+header,nav,footer,.actions,button,#langs,label{display:flex;align-items:center}
+button,select,input{font:inherit;color:inherit;cursor:pointer;border-radius:0}
+button,select,input[type=number]{background:white;border:1px solid #888;height:36px;padding:0 12px}
+button{font-weight:600;justify-content:center;gap:8px}
+button:enabled:hover{background:#ddd;border-color:#222}
+button.active,#start{color:white;background:var(--ink);border-color:var(--ink)}
+button.active:hover,#start:hover{background:#444}
+button:disabled{color:#666;background:#e4e4e4;border-color:#bbb;cursor:default}
+:focus-visible{outline:2px solid #111;outline-offset:2px}
+#langs button{height:30px;font-size:12px;padding:0 10px}
+#langs button+button{border-left:none}
+#state{color:#333;font-weight:550}
+#state:before{content:"";display:inline-block;width:7px;height:7px;background:#333;margin-right:8px}
+#drawing{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+footer{padding:20px 0;border-top:1px solid var(--line);background:#f5f5f5}
+footer div{flex:1;text-align:center;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+footer div+div{border-left:1px solid var(--line)}
+small{display:block;font-size:13px;color:#444;margin-bottom:5px;font-weight:500}
+select{width:100%;height:40px;font-weight:550}
+label{justify-content:space-between;font-weight:500}
+input[type=number]{cursor:text;width:84px;height:30px;text-align:right;padding:0 6px;font-variant-numeric:tabular-nums}
+input[type=range]{appearance:none;margin:10px 0;width:100%;height:4px;background:linear-gradient(to right,#222 var(--p),#bbb var(--p))}
+input::-webkit-slider-thumb{appearance:none;width:10px;height:16px;border-radius:0;background:#222}
+input::-moz-range-thumb{width:10px;height:16px;border:0;border-radius:0;background:#222}
+.actions{gap:8px;border-top:1px solid var(--line)}
+.actions button{height:42px;flex:1}
+[hidden]{display:none!important}
+main{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 298px}
+#workspace{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+#panes{display:flex;position:relative;gap:1px;background:#888;min-height:0}
+#panes.vertical{flex-direction:column}
+#panes.reverse #plots{order:-1}
+section{display:flex;flex:1;flex-direction:column;min-width:0;min-height:0;background:white}
+nav{padding:6px 12px;gap:8px;border-bottom:1px solid var(--line);height:46px;background:#f5f5f5}
+nav button,nav select{height:32px;padding:0 8px}
+nav b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:550}
+#back{margin-left:auto}
+.handle{cursor:grab;touch-action:none;font-size:22px;color:#333;background:none;border:0}
+#panes:not(.split) .handle{display:none}
+#target{position:absolute;z-index:5;pointer-events:none;background:#2222;border:2px solid var(--ink)}
+#scene,.plotArea{position:relative;flex:1;min-height:0}
+#scene{background:#e6e6e6;touch-action:none;cursor:grab}
+#scene:active,.handle:active{cursor:grabbing}
+#plot{position:absolute;width:100%;height:100%}
+#chart{min-width:0;flex:1}
+#legend{font-size:13px;text-align:center;padding:8px;line-height:1.65;font-variant-numeric:tabular-nums}
+#legend span{white-space:nowrap}
+footer{padding:10px 0}
+footer div{font-size:16px}
+article{overflow:auto;line-height:1.7;font-size:16px;padding:2% max(6%,(100% - 740px)/2)}
+article h3{margin:1.6em 0 .4em}
+aside{background:#eee;border-left:1px solid var(--line);padding:14px 18px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+aside>*{flex-shrink:0}
+header{gap:10px;justify-content:space-between}
+.tools{display:flex;gap:8px}
+.tools button{flex:1;padding:0 4px}
+h2{font-size:17px;margin:0}
+#fields{flex:1 0 auto;display:grid}
+.row{display:grid;align-content:center;min-height:52px}
+#state{font-size:13px;margin-top:4px}
+.actions{padding-top:10px}
+@media(max-height:740px){
+aside{gap:6px;padding:10px 14px}
+.row{min-height:48px}
+input[type=range]{margin:7px 0}
+}
+@media(max-width:740px){
+main{height:auto;grid-template-columns:100%}
+#workspace{height:65dvh;min-height:440px}
+#workspace:has(.split){height:95dvh;min-height:650px}
+aside{border:0}
+footer div{font-size:14px}
+small{font-size:11px}
+}
+article table{border-collapse:collapse;margin:1em auto;text-align:center}
+article td{border:1px solid #aaa;padding:5px 14px}
+article{container-type:inline-size;min-width:0;min-height:0;flex:1}
+.shapeKey{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.shapeKey svg{width:100px}
+.forces{float:left;width:min(280px,100%);margin:0 18px 10px 0}
+article math{font-size:1.1em}
+.equations{clear:both;overflow-x:auto;padding:6px 0;line-height:2.4}
+.equations math{math-style:normal;margin:6px 0}
+@container (max-width:540px){
+  .forces{float:none;display:block;margin:auto}
+  .shapeKey svg{width:72px}
+  article td{padding:4px 8px}
+}
+article{overflow-wrap:anywhere}
+article p{min-width:0}
+article p:has(math){overflow-x:auto}
+article .equations{line-height:1.7}
+@container (max-width:280px){
+  .shapeKey{flex-direction:column;gap:2px}
+  article table{font-size:13px}
+  article td{padding:2px}
+}
+#plots{container-type:inline-size}
+@container (max-width:370px){
+  #plots nav{gap:3px;padding:5px}
+  #plots nav button,#plots select{padding:0 4px}
+  #plots select{font-size:12px}
+}
+#imageMenu{position:fixed;z-index:10;background:#fff;border:1px solid #777;padding:4px;box-shadow:0 4px 16px #0002;min-width:min(228px,96vw);max-width:96vw;max-height:96dvh;overflow:auto}
+#imageMenu button{width:100%;border:0;justify-content:flex-start;font-weight:500;text-align:left}
+#imageMenu button:last-child{border-top:1px solid #ccc;margin-top:3px}
+#imageMenu button:focus-visible,#imageMenu button:hover{background:#222;color:#fff;outline:none}
+#notice:not(:empty){position:fixed;z-index:11;left:50%;bottom:20px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;pointer-events:none}
+.originalProject{margin:2em 0;padding-top:1em;border-top:1px solid var(--line)}
+.originalProject h3{margin:0 0 .4em}
+.originalProject a{color:inherit;font-weight:600;text-underline-offset:3px}

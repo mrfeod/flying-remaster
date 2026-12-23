@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Полёт тела в среде с сопротивлением</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<meta name="description" content="Launch a sphere, cone, or cylinder and see how drag changes its trajectory and energy. Explore a 2012 student physics project rebuilt for the web.">
+<meta property="og:url" content="https://mrfeod.github.io/flying-remaster/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Projectile Motion with Drag | Virtual Physics Lab">
+<meta property="og:description" content="Launch a sphere, cone, or cylinder and see how drag changes its trajectory and energy. Explore a 2012 student physics project rebuilt for the web.">
+<meta property="og:image" content="https://mrfeod.github.io/flying-remaster/social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A green sphere, a blue cone, and a red cylinder follow three different paths across a coordinate grid.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Projectile Motion with Drag | Virtual Physics Lab">
+<meta name="twitter:description" content="Launch a sphere, cone, or cylinder and see how drag changes its trajectory and energy. Explore a 2012 student physics project rebuilt for the web.">
+<meta name="twitter:image" content="https://mrfeod.github.io/flying-remaster/social.png">
+<meta name="twitter:image:alt" content="A green sphere, a blue cone, and a red cylinder follow three different paths across a coordinate grid.">
+<link rel="stylesheet" href="style.css">
+<main>
+<div id="workspace">
+<div id="panes">
+<section id="flight">
+<nav><button class="handle">⠿</button><b id="title"></b><button id="back" hidden>×</button></nav>
+<div id="scene" tabindex="0" aria-haspopup="menu"><svg id="drawing" xmlns="http://www.w3.org/2000/svg" role="img">
+<g id="grid"></g><path id="trail" fill="none" stroke="red" stroke-linecap="round"/><g id="object"></g>
+</svg></div>
+<article hidden></article>
+</section>
+<section id="plots" hidden>
+<nav><button class="handle">⠿</button><select id="chart"></select><button id="close">×</button></nav>
+<div class="plotArea" tabindex="0" aria-haspopup="menu"><svg id="plot" xmlns="http://www.w3.org/2000/svg" role="img">
+<g id="plotAxes" font-family="system-ui,sans-serif" font-size="12" fill="#333" text-anchor="middle"></g>
+<defs><clipPath id="reveal"><rect id="visiblePart"/></clipPath></defs>
+<g id="curves" clip-path="url(#reveal)" stroke-width="2" fill="none" stroke-linejoin="round"><path/><path/><path/></g>
+<path id="cursor" stroke="#222"/>
+</svg></div><div id="legend"></div>
+</section>
+<div id="target" hidden></div>
+</div>
+<footer></footer>
+</div>
+<aside>
+<header><h2></h2><div id="langs"><button>RU</button><button>EN</button></div></header>
+<div class="tools"><button id="graphs"><span></span></button><button id="help"></button></div>
+<select id="shape"></select>
+<div id="fields"></div>
+<div class="tools"><button id="view"></button><button id="follow"></button></div>
+<b id="state"></b>
+<div class="actions"><button id="start"></button><button id="pause"></button></div>
+</aside>
+</main>
+<div id="imageMenu" role="menu" hidden>
+<button role="menuitem" data-action="svg" tabindex="-1"></button>
+<button role="menuitem" data-action="png" tabindex="-1"></button>
+<button role="menuitem" data-action="copy" tabindex="-1"></button>
+</div>
+<div id="notice" role="status"></div>
+<script src="render.js"></script><script src="physics.js"></script><script src="help.js"></script><script src="app.js"></script>
+</html>
